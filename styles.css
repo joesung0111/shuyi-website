@@ -1103,7 +1103,8 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
 .journal-topic:nth-last-child(-n+2) { border-bottom:0; }
 .journal-topic span,.journal-topic-detail > span { color:var(--accent); font:10px var(--mono); letter-spacing:.06em; }
 .journal-topic strong { overflow:hidden; font-size:clamp(10px,.82vw,13px); font-weight:500; line-height:1.4; text-overflow:ellipsis; white-space:nowrap; }
-.journal-topic:hover,.journal-topic.is-active { border-radius:8px; background:color-mix(in srgb,var(--accent) 9%,var(--surface)); color:var(--ink); }
+.journal-topic.is-active,.journal-topic:focus-visible { border-radius:8px; background:color-mix(in srgb,var(--accent) 9%,var(--surface)); color:var(--ink); }
+@media(hover:hover) and (pointer:fine) { .journal-topic:hover { border-radius:8px; background:color-mix(in srgb,var(--accent) 9%,var(--surface)); color:var(--ink); } }
 .journal-topic-view { width:100%; height:100%; min-width:0; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
 .journal-topic-detail { display:block; width:100%; min-width:0; min-height:100%; padding:clamp(24px,3.4vw,48px); border-radius:20px; background:var(--surface); }
 .journal-topic-detail[hidden] { display:none; }
@@ -1621,6 +1622,7 @@ body .offering-panel--series>.site-footer{width:auto}
   .services-page>.services-activities .activity-details{position:relative;min-height:0;height:100%;overflow-y:auto;overscroll-behavior-y:auto}
   .services-page>.services-activities>.site-footer{margin-top:10px}
   .journal-page>.journal-intro,
+  .journal-page>.journal-feedback,
   .journal-page>.journal-carousel,
   .journal-page>.journal-care{
     height:calc(100svh - var(--journal-header-height,68px));min-height:calc(100svh - var(--journal-header-height,68px));
@@ -1669,7 +1671,7 @@ body .offering-panel--series>.site-footer{width:auto}
   }
   .home-page main>.hero.home-intro,.home-page main>.home-intro-copy,.home-page main>.home-final-panel,
   .services-page>section:nth-child(-n+3),
-  .journal-page>.journal-intro,.journal-page>.journal-carousel,.journal-page>.journal-care,
+  .journal-page>.journal-intro,.journal-page>.journal-feedback,.journal-page>.journal-carousel,.journal-page>.journal-care,
   .snap-page main>section,main.snap-page>section,.offerings-page>section,
   .studio-page.snap-panel,.studio-details.snap-panel,
   .booking-card.snap-panel,.booking-guide-panel.snap-panel,.booking-policy-panel.snap-panel{
@@ -1919,23 +1921,52 @@ body .offering-panel--series>.site-footer{width:auto}
 }
 
 
-/* Studio visit details and environment photos. */
-.studio-gallery { width:100%; }
-.studio-gallery__heading { margin-bottom:14px; }
-.studio-gallery__heading .eyebrow { margin:0 0 7px; color:var(--accent); }
-.studio-gallery__heading h3 { margin:0; font-size:clamp(20px,2vw,27px); letter-spacing:-.04em; }
-.studio-gallery__images { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.studio-gallery figure { min-width:0; margin:0; }
-.studio-gallery img { display:block; width:100%; height:clamp(150px,22vh,235px); object-fit:cover; border-radius:14px; }
-.studio-gallery figcaption { margin-top:7px; color:var(--muted); font-size:12px; }
+/* Studio environment as its own third full-height panel. */
+.studio-details__content { max-width:1240px; gap:clamp(22px,4vh,38px); }
+.studio-details .info-rows { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.studio-details .info-row { min-height:clamp(200px,25vh,260px); padding:clamp(22px,2.5vw,34px); border-radius:18px; background:color-mix(in srgb,var(--surface) 86%,var(--bg)); box-shadow:0 12px 36px color-mix(in srgb,var(--ink) 5%,transparent); }
+.studio-details .info-row > div { display:flex; flex-direction:column; gap:14px; font-size:clamp(15px,1.35vw,18px); line-height:1.7; }
+.studio-details .info-row a { color:var(--ink); text-decoration:underline; text-decoration-color:color-mix(in srgb,var(--accent) 48%,transparent); text-underline-offset:4px; }
+.studio-details .info-row a:hover { color:var(--accent); }
+.studio-details .info-row a span { white-space:nowrap; }
+.studio-gallery-panel { min-height:calc(100svh - var(--panel-header-height,88px)); display:flex; flex-direction:column; justify-content:space-between; padding:clamp(28px,5vh,60px) 0 0; background:radial-gradient(ellipse at 80% 24%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 44%); }
+.studio-gallery-panel__content { width:100%; max-width:1360px; margin:auto; padding:clamp(30px,5vh,64px) clamp(22px,7vw,108px); display:grid; grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr); align-items:center; gap:clamp(30px,6vw,88px); }
+.studio-gallery__heading .eyebrow { margin:0 0 16px; color:var(--accent); }
+.studio-gallery__heading h2 { margin:0; font-size:clamp(36px,5vw,64px); line-height:1.22; letter-spacing:-.065em; }
+.studio-gallery__heading h2 em { color:var(--accent); font-style:normal; }
+.studio-gallery__heading > p:last-child { max-width:20em; margin:20px 0 0; color:var(--muted); font-size:14px; line-height:1.9; }
+.studio-gallery__images { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:center; gap:clamp(12px,2vw,24px); }
+.studio-gallery__image { position:relative; min-width:0; margin:0; padding:10px; border:1px solid var(--line); border-radius:20px; background:color-mix(in srgb,var(--surface) 88%,var(--bg)); box-shadow:0 18px 50px color-mix(in srgb,var(--ink) 9%,transparent); }
+.studio-gallery__image--photo { transform:translateY(20px) rotate(-2deg); }
+.studio-gallery__image--render { transform:translateY(-20px) rotate(1.5deg); }
+.studio-gallery__image img { display:block; width:100%; height:clamp(240px,48vh,470px); object-fit:cover; border-radius:13px; }
+.studio-gallery__image--photo img { object-position:center 56%; }
+.studio-gallery__image figcaption { display:flex; align-items:center; gap:8px; padding:10px 4px 2px; color:var(--muted); font-size:12px; }
+.studio-gallery__image figcaption span { color:var(--accent); font:10px var(--mono); }
+.studio-gallery-panel > .site-footer { margin-top:auto; }
+@media(max-width:900px) {
+  .studio-details .info-rows { gap:10px; }
+  .studio-details .info-row { padding:22px 18px; }
+}
 @media(max-width:720px) {
-  .studio-gallery__images { grid-template-columns:1fr 1fr; gap:10px; }
-  .studio-gallery img { height:clamp(112px,22vh,170px); border-radius:10px; }
-  .studio-gallery figcaption { font-size:11px; }
+  .studio-details__content { gap:22px; padding:28px 22px; }
+  .studio-details .info-rows { grid-template-columns:1fr; gap:12px; }
+  .studio-details .info-row { min-height:136px; padding:20px 22px; border-radius:14px; }
+  .studio-details .info-row > div { flex-direction:row; align-items:end; justify-content:space-between; gap:12px; font-size:14px; }
+  .studio-details .info-row:nth-child(2) > div,.studio-details .info-row:nth-child(3) > div { align-items:start; flex-direction:column; }
+  .studio-gallery-panel { padding-top:16px; }
+  .studio-gallery-panel__content { grid-template-columns:1fr; gap:20px; padding:30px 22px; }
+  .studio-gallery__heading h2 { font-size:36px; }
+  .studio-gallery__heading > p:last-child { margin-top:10px; font-size:12px; }
+  .studio-gallery__images { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:9px; }
+  .studio-gallery__image { padding:6px; border-radius:13px; }
+  .studio-gallery__image--photo { transform:translateY(8px) rotate(-1.5deg); }
+  .studio-gallery__image--render { transform:translateY(-8px) rotate(1deg); }
+  .studio-gallery__image img { height:clamp(155px,30vh,270px); border-radius:9px; }
+  .studio-gallery__image figcaption { gap:5px; padding:8px 2px 1px; font-size:10px; }
 }
 
-
-/* Customer feedback invitation at the top of the journal page. */
+/* Customer feedback invitation as the journal page second panel. */
 .journal-page > .journal-feedback { min-height:calc(100svh - var(--journal-header-height,88px)); height:calc(100svh - var(--journal-header-height,88px)); scroll-snap-align:start; scroll-snap-stop:always; display:grid; grid-template-columns:minmax(0,1fr) minmax(250px,.72fr); align-items:center; gap:clamp(28px,8vw,120px); padding:clamp(40px,8vw,112px) clamp(22px,10vw,160px); overflow:hidden; }
 .journal-feedback__copy { max-width:670px; }
 .journal-feedback__copy .eyebrow { color:var(--accent); }
