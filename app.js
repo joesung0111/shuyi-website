@@ -8,20 +8,39 @@
   }
   const topicList = document.querySelector('.journal-topic-list');
   if (topicList) {
-    topicList.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-topic]');
-      if (!button) return;
+    const topicButtons = [...topicList.querySelectorAll('[data-topic]')];
+    const topicPanels = [...document.querySelectorAll('.journal-topic-view [data-topic-panel]')];
+    const selectTopic = (button) => {
+      if (!topicButtons.includes(button)) return;
       const selectedTopic = button.dataset.topic;
-      topicList.querySelectorAll('[data-topic]').forEach((item) => {
+      topicButtons.forEach((item) => {
         const active = item === button;
         item.classList.toggle('is-active', active);
         item.setAttribute('aria-pressed', String(active));
       });
-      document.querySelectorAll('[data-topic-panel]').forEach((panel) => {
+      topicPanels.forEach((panel) => {
         const active = panel.dataset.topicPanel === selectedTopic;
         panel.hidden = !active;
         panel.classList.toggle('is-active', active);
       });
+    };
+    topicList.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-topic]');
+      if (button) selectTopic(button);
+    });
+    topicList.addEventListener('keydown', (event) => {
+      const current = event.target.closest('[data-topic]');
+      if (!current) return;
+      const index = topicButtons.indexOf(current);
+      let nextIndex = index;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % topicButtons.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + topicButtons.length) % topicButtons.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = topicButtons.length - 1;
+      else return;
+      event.preventDefault();
+      selectTopic(topicButtons[nextIndex]);
+      topicButtons[nextIndex].focus();
     });
   }
   const journalNextButton = document.querySelector('[data-journal-next]');
@@ -142,7 +161,8 @@
       if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
       const tabs = [...tablist.querySelectorAll(selector)];
       if (!tabs.length) return;
-      const active = Math.max(0, tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true' || tab.getAttribute('aria-pressed') === 'true'));
+      const activeIndex = tabs.findIndex((tab) => tab.classList.contains('is-active') || tab.getAttribute('aria-selected') === 'true' || tab.getAttribute('aria-pressed') === 'true');
+      const active = Math.max(0, activeIndex);
       const next = (active + (dx < 0 ? 1 : -1) + tabs.length) % tabs.length;
       if (reducedMotion.matches) {
         tabs[next].click();
