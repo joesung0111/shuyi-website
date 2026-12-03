@@ -46,7 +46,7 @@
   const journalNextButton = document.querySelector('[data-journal-next]');
   if (journalNextButton) journalNextButton.addEventListener('click', (event) => {
     event.preventDefault();
-    const target = document.querySelector('#journal-care');
+    const target = journalNextButton.hash ? document.getElementById(journalNextButton.hash.slice(1)) : null;
     if (!target) return;
     if (window.shuyiScrollToPanel && matchMedia('(max-width:720px)').matches) window.shuyiScrollToPanel(target);
     else {

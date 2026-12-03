@@ -2032,3 +2032,25 @@ body .offering-panel--series>.site-footer{width:auto}
 }
 /* Keep the temporarily hidden journal intro out of the snap-page layout. */
 .journal-page > .journal-intro[hidden] { display:none !important; }
+
+/* Keep the journal footer within the final snap panel and make its cue return to panel two. */
+.journal-page > .journal-carousel { padding-bottom:140px; }
+.journal-page > .journal-carousel > .journal-carousel__stage { inset:0 0 140px; }
+.journal-page > .journal-carousel > .journal-carousel__controls { position:absolute; right:0; bottom:72px; left:0; }
+.journal-page > .journal-carousel > .site-footer { position:absolute; z-index:30; right:0; bottom:0; left:0; width:100%; min-height:64px; margin:0; }
+.journal-page > .journal-carousel > .journal-next-cue { top:clamp(18px,3vh,32px); right:clamp(18px,4vw,58px); bottom:auto; }
+.journal-page > .journal-carousel > .journal-next-cue span { border-top:0; border-bottom:8px solid currentColor; animation:none; }
+@media(max-width:720px) {
+  .journal-page > .journal-carousel { padding-bottom:122px; }
+  .journal-page > .journal-carousel > .journal-carousel__stage { inset:auto; }
+  .journal-page > .journal-carousel > .journal-carousel__controls { bottom:68px; }
+  .journal-page > .journal-carousel > .site-footer { min-height:68px; }
+  .journal-page > .journal-carousel > .journal-next-cue { top:12px; right:12px; bottom:auto; width:63px; height:42px; }
+}
+@media(min-width:721px) {
+  .journal-page > .journal-carousel > .journal-carousel__top { padding-right:90px; box-sizing:border-box; }
+}
+@media(max-width:720px) {
+  .journal-page > .journal-carousel > .journal-carousel__top { padding-right:0; }
+  .journal-page > .journal-carousel > .journal-next-cue { position:absolute; }
+}
