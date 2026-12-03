@@ -233,7 +233,7 @@
     };
     if (text) typeNext();
   }
-  if (currentPath === '/') { const journalLinkTitle = document.querySelector('.home-link[href*="journal"] h2'); if (journalLinkTitle) journalLinkTitle.innerHTML = '讓舒適的身體<br><em>習以為常</em>'; }
+  if (currentPath === '/') { const journalLinkTitle = document.querySelector('.home-link[href*="journal"] h2'); if (journalLinkTitle) journalLinkTitle.innerHTML = '知道越多<br><em>損失就越少</em>'; }
   document.querySelectorAll('.site-nav a').forEach((link) => {
     const linkPath = normalizePath(new URL(link.href, window.location.href).pathname);
     const isCurrent = linkPath === currentPath;
