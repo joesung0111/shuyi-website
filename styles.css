@@ -2030,3 +2030,5 @@ body .offering-panel--series>.site-footer{width:auto}
   .services-summary__price dt { font-size:10px; }
   .services-summary__price dd { margin-top:3px; font-size:17px; }
 }
+/* Keep the temporarily hidden journal intro out of the snap-page layout. */
+.journal-page > .journal-intro[hidden] { display:none !important; }
