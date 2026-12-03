@@ -1022,12 +1022,12 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
 .activity-card:focus-visible,.journal-care__tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 .activity-details { min-height:290px; padding:clamp(22px,3vw,38px); border-radius:22px; background:var(--surface); }
 .activity-detail[hidden],.journal-care__panel[hidden] { display:none; }
-.activity-detail { animation:activity-detail-in .32s ease both; }
+.activity-detail { min-height:100%; display:flex; flex-direction:column; animation:activity-detail-in .32s ease both; }
 @keyframes activity-detail-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 .activity-detail > .eyebrow { font-size:9px; }
 .activity-detail h3 { margin:15px 0 12px; font-size:clamp(24px,2.7vw,36px); letter-spacing:-.05em; }
 .activity-detail > p:not(.eyebrow) { max-width:48em; color:var(--muted); font-size:14px; line-height:1.9; }
-.activity-detail dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:24px 0 8px; }
+.activity-detail dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; flex:1; align-content:start; margin:24px 0 8px; }
 .activity-detail dl div { padding-top:10px; border-top:1px solid var(--line); }
 .activity-detail dt { color:var(--muted); font-size:10px; }
 .activity-detail dd { margin:7px 0 0; font-size:12px; }
