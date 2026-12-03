@@ -1990,3 +1990,43 @@ body .offering-panel--series>.site-footer{width:auto}
   .journal-feedback__mark strong { font-size:clamp(20px,5.5vw,30px); }
   .journal-feedback__mark i { font-size:100px; }
 }
+
+/* Services introduction: explain the tool in readable steps beside its original photo. */
+.services-summary__intro { max-width:560px; }
+.services-summary__intro .services-section-head .eyebrow { color:var(--accent); font:10px var(--mono); letter-spacing:.12em; }
+.services-summary__intro .services-section-head h2 { margin:12px 0 16px; }
+.services-summary__context { margin:0 0 18px!important; color:var(--ink); font-size:clamp(15px,1.2vw,17px); font-weight:500; line-height:1.8; }
+.services-summary__points { display:grid; gap:8px; }
+.services-summary__points article { display:grid; grid-template-columns:118px minmax(0,1fr); gap:12px; align-items:start; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:color-mix(in srgb,var(--surface) 76%,transparent); }
+.services-summary__points article > span { padding-top:2px; color:var(--accent); font:10px var(--mono); letter-spacing:.035em; }
+.services-summary__points article > p { margin:0; color:var(--muted); font-size:13px; line-height:1.75; }
+.services-summary__visual { position:relative; height:clamp(142px,19vh,188px); margin:0 0 2px; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+.services-summary__visual img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 48%; }
+.services-summary__visual figcaption { position:absolute; right:12px; bottom:12px; padding:7px 11px; border:1px solid color-mix(in srgb,var(--line) 70%,transparent); border-radius:99px; background:color-mix(in srgb,var(--surface) 88%,transparent); color:var(--ink); font-size:10px; line-height:1.4; backdrop-filter:blur(8px); }
+.services-summary__details { gap:clamp(9px,1.2vh,15px); }
+@media(max-width:720px) {
+  .services-page > .services-summary { height:calc(100svh - var(--services-header-height))!important; min-height:calc(100svh - var(--services-header-height)); max-height:calc(100svh - var(--services-header-height))!important; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto; align-content:start; gap:24px; overflow-x:hidden!important; overflow-y:auto!important; overscroll-behavior-y:auto; scroll-snap-align:start; scroll-snap-stop:always; padding:48px 18px 36px; }
+  .services-summary__intro { max-width:none; }
+  .services-summary__intro .services-section-head .eyebrow { font-size:9px; }
+  .services-summary__intro .services-section-head h2 { margin:10px 0 12px; font-size:clamp(30px,8vw,38px); line-height:1.15; }
+  .services-summary__context { margin-bottom:14px!important; font-size:15px; line-height:1.8; }
+  .services-summary__points { gap:8px; }
+  .services-summary__points article { grid-template-columns:minmax(0,1fr); gap:4px; padding:11px 12px; }
+  .services-summary__points article > span { font-size:9px; }
+  .services-summary__points article > p { font-size:14px; line-height:1.75; }
+  .services-summary__visual { height:clamp(180px,54vw,240px); border-radius:14px; }
+  .services-summary__visual figcaption { right:9px; bottom:9px; font-size:9px; }
+  .services-summary__details { min-height:0; justify-content:flex-start; gap:14px; margin:0; padding:0 0 6px!important; }
+  .services-summary__details > .services-boundary { margin:0; font-size:11px; line-height:1.65; }
+  .services-summary__metrics { gap:10px 12px; margin:0; padding:14px; border-radius:14px; }
+  .services-summary__metrics dt,.services-summary__metrics .services-summary__metric-note { font-size:10px; line-height:1.45; }
+  .services-summary__metrics dd strong { font-size:36px; }
+  .services-summary__metrics dd span { font-size:10px; }
+  .services-page > .services-summary .services-facts { gap:0 14px; }
+  .services-page > .services-summary .services-facts > div { padding:8px 0!important; }
+  .services-summary .services-facts dt { margin-bottom:3px; font-size:10px; }
+  .services-summary .services-facts dd { font-size:12px; line-height:1.5; }
+  .services-summary__booking { margin:0; gap:16px; }
+  .services-summary__price dt { font-size:10px; }
+  .services-summary__price dd { margin-top:3px; font-size:17px; }
+}
