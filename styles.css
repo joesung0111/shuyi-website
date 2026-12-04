@@ -1059,7 +1059,6 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
 .offering-series__actions { width:100%; max-width:1320px; align-self:center; }
 .offering-panel--series .offerings__note { margin:clamp(16px,2vh,24px) 0 8px; }
 .offering-panel--series .offering-series__actions > .button { align-self:flex-start; }
-.offering-panel--care > .site-footer { margin:clamp(20px,3vh,36px) calc(clamp(22px,7vw,104px) * -1) calc(clamp(30px,5vh,64px) * -1); }
 
 /* Studio: location gets its own panel; visit details and footer share the close. */
 .studio-page.snap-panel { min-height:calc(100svh - var(--panel-header-height,88px)); }
@@ -1093,8 +1092,6 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
 .journal-care__panel { min-height:0; padding:clamp(20px,2.5vw,38px); }
 .journal-care__panel p { font-size:clamp(14px,1.2vw,17px); line-height:1.9; }
 
-/* Keep the offerings footer with the final service panel after reordering. */
-.offering-panel--care > .site-footer { flex:0 0 auto; height:auto; min-height:0; margin:auto calc(clamp(22px,7vw,104px) * -1) calc(clamp(30px,5vh,64px) * -1); padding:28px clamp(20px,4vw,64px); }
 
 /* The journal's final panel keeps all fourteen body and everyday topics in view. */
 .journal-care__reader { min-height:0; display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:clamp(18px,3vw,44px); align-items:stretch; }
@@ -1212,7 +1209,6 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
   .offering-panel--series .offering-list { gap:12px; }
   .offering-panel--series .offering { grid-template-columns:minmax(0,1fr) auto; gap:10px; padding-bottom:9px; }
   .offering-panel--series .offering p { font-size:11px; }
-  .offering-panel--care > .site-footer { margin-inline:-20px; }
   .studio-page.snap-panel { min-height:calc(100svh - var(--panel-header-height)); }
   .studio-page { grid-template-columns:1fr; grid-template-rows:1fr .8fr; }
   .studio-page__copy { padding:36px 24px; }
@@ -1584,11 +1580,10 @@ body .services-page > .services-activities.reveal-on-scroll { opacity:1; transfo
 /* Full-bleed footer widths use each panel's own content gutter. */
 body .home-final-panel>.site-footer{width:auto;margin-inline:calc(clamp(22px,5vw,72px) * -1)}
 body .journal-page>.journal-care>.site-footer,
-body .offering-panel--care>.site-footer{width:auto}
+
 @media(max-width:720px){
  body .home-final-panel>.site-footer{width:calc(100% + 36px);margin-inline:-18px}
  body .journal-page>.journal-care>.site-footer{width:calc(100% + 40px);margin-inline:-20px}
- body .offering-panel--care>.site-footer{width:calc(100% + 40px);margin-inline:-20px}
  .services-page>.services-activities.snap-panel{width:100%;max-width:100%;box-sizing:border-box}
  .services-page .services-activities>.site-footer{position:static;inset:auto;right:auto;bottom:auto;left:auto;flex:0 0 auto;width:calc(100% + 40px);max-width:none;margin:auto -20px -26px;box-sizing:border-box}
 }
