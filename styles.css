@@ -2185,3 +2185,7 @@ body .journal-page>.journal-care>.site-footer,
  .studio-gallery-panel{padding-bottom:76px}
  .studio-gallery-panel>.site-footer{right:0;left:0;width:auto;min-height:68px;margin:0!important;padding-inline:20px}
 }
+
+/* The shared body footer width rule overrides inset sizing; anchor this footer to viewport width. */
+.studio-gallery-panel>.site-footer{left:50%;right:auto;width:100vw!important;max-width:none;transform:translateX(-50%)}
+@media(max-width:720px){.studio-gallery-panel>.site-footer{left:50%;right:auto;width:100vw!important;transform:translateX(-50%);padding-inline:20px}}
