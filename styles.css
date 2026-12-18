@@ -2108,3 +2108,14 @@ body .journal-page>.journal-care>.site-footer,
   .offerings-final-panel{height:calc(100dvh - 68px)!important;min-height:calc(100dvh - 68px)!important;max-height:calc(100dvh - 68px)!important;padding:24px 20px 0!important}
   .offerings-final-panel>.site-footer{width:calc(100% + 40px);margin:auto -20px 0!important}
 }
+
+/* Add the new studio interior photo to the existing third-panel gallery. */
+.studio-gallery__images{grid-template-columns:repeat(3,minmax(0,1fr))}
+.studio-gallery__image--interior{transform:translateY(12px) rotate(-1deg)}
+.studio-gallery__image--interior img{object-position:center 58%}
+@media(max-width:720px){
+ .studio-gallery__images{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .studio-gallery__image--interior{transform:translateY(2px) rotate(-.5deg)}
+ .studio-gallery__image img{height:clamp(150px,26vh,220px)}
+ .studio-gallery__image figcaption{display:block;line-height:1.4}
+}
