@@ -2110,12 +2110,12 @@ body .journal-page>.journal-care>.site-footer,
 }
 
 /* Add the new studio interior photo to the existing third-panel gallery. */
-.studio-gallery__images{grid-template-columns:repeat(3,minmax(0,1fr))}
+.studio-gallery__images{grid-template-columns:repeat(4,minmax(0,1fr))}
 .studio-gallery__image--interior{transform:translateY(12px) rotate(-1deg)}
 .studio-gallery__image--interior img{object-position:center 58%}
 @media(max-width:720px){
- .studio-gallery__images{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
- .studio-gallery__image--interior{transform:translateY(2px) rotate(-.5deg)}
- .studio-gallery__image img{height:clamp(150px,26vh,220px)}
+ .studio-gallery__images{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .studio-gallery__image--interior,.studio-gallery__image--treatment,.studio-gallery__image--room{transform:none}
+ .studio-gallery__image img{height:clamp(112px,20vh,165px)}
  .studio-gallery__image figcaption{display:block;line-height:1.4}
 }
