@@ -2177,3 +2177,11 @@ body .journal-page>.journal-care>.site-footer,
  .studio-gallery__image:nth-child(5){display:flex;grid-column:2;grid-row:3}
  .studio-gallery__image img,.studio-gallery__image:first-child img{height:auto;aspect-ratio:16 / 10;min-height:0;flex:1 1 auto}
 }
+
+/* Match the other studio panels: footer spans the viewport edge to edge. */
+.studio-gallery-panel{position:relative;padding-bottom:76px}
+.studio-gallery-panel>.site-footer{position:absolute;right:0;bottom:0;left:0;width:auto;max-width:none;margin:0!important;box-sizing:border-box}
+@media(max-width:720px){
+ .studio-gallery-panel{padding-bottom:76px}
+ .studio-gallery-panel>.site-footer{right:0;left:0;width:auto;min-height:68px;margin:0!important;padding-inline:20px}
+}
