@@ -2100,3 +2100,11 @@ body .journal-page>.journal-care>.site-footer,
   .offerings-page>.offerings-final-panel{padding-bottom:0}
   .offerings-final-panel>.site-footer{width:calc(100% + 40px);margin:16px -20px 0}
 }
+
+/* Keep the offerings footer visible at the bottom of its final panel. */
+.offerings-final-panel{min-height:calc(100svh - var(--panel-header-height,88px));box-sizing:border-box;padding-bottom:0!important}
+.offerings-final-panel>.site-footer{width:calc(100% + clamp(44px,10vw,152px));margin: auto calc(-1 * clamp(22px,5vw,76px)) 0!important}
+@media(max-width:720px){
+  .offerings-final-panel{height:calc(100dvh - 68px)!important;min-height:calc(100dvh - 68px)!important;max-height:calc(100dvh - 68px)!important;padding:24px 20px 0!important}
+  .offerings-final-panel>.site-footer{width:calc(100% + 40px);margin:auto -20px 0!important}
+}
