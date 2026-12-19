@@ -2217,7 +2217,7 @@ body .offerings-page>.offerings-final-panel>.site-footer{width:auto!important;ma
  .offerings-final-panel>.eyebrow{grid-column:1/-1;grid-row:1;margin:0 0 clamp(18px,3vh,32px)}
  .offerings-final-panel>h1{grid-column:1;grid-row:2;align-self:start;margin:0;max-width:10em;font-size:clamp(44px,5.2vw,76px);line-height:1.12}
  .offerings-final-panel>.offerings-final-copy{grid-column:2;grid-row:2;width:auto;margin:0;align-self:start;font-size:clamp(13px,1.12vw,16px);line-height:1.7}
- body .offerings-page>main>.offerings-final-panel>.site-footer{position:absolute;left:50%;right:auto;bottom:0;width:100vw!important;transform:translateX(-50%);grid-column:auto;grid-row:auto}
+ body .offerings-page>main>.offerings-final-panel>.site-footer{position:absolute;left:50%;right:auto;bottom:0;width:100vw!important;min-width:100vw!important;max-width:none!important;transform:translateX(-50%);grid-column:auto;grid-row:auto}
 }
 @media(max-width:720px){
  .offerings-page>.offerings-final-panel{justify-content:flex-start;overflow-y:auto!important;padding-bottom:68px!important}
