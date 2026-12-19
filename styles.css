@@ -2221,7 +2221,9 @@ body .offerings-page>.offerings-final-panel>.site-footer{width:auto!important;ma
 }
 @media(max-width:720px){
  .offerings-page>.offerings-final-panel{justify-content:flex-start;overflow-y:auto!important;padding-bottom:68px!important}
- .offerings-final-copy{margin-top:10px;font-size:11px;line-height:1.5}
+ .offerings-page>main>.offerings-final-panel{padding:16px 20px 68px!important}
+ .offerings-final-panel>h1{margin:12px 0 30px;font-size:clamp(34px,9.5vw,42px);line-height:1.15}
+ .offerings-final-copy{margin-top:0;font-size:11px;line-height:1.55}
  .offerings-final-copy p{margin-bottom:6px}
  body .offerings-page>.offerings-final-panel>.site-footer{position:sticky;left:auto;right:auto;bottom:0;width:100vw!important;flex-shrink:0;margin:auto calc(50% - 50vw) 0!important}
 }
