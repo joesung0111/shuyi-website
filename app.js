@@ -1521,6 +1521,13 @@
       }
     });
   }
+  const offeringsFinalPanel = document.querySelector('.offerings-page .offerings-final-panel');
+  if (offeringsFinalPanel && 'IntersectionObserver' in window) {
+    const offeringsFooterObserver = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('offerings-footer-visible', entry.isIntersecting && entry.intersectionRatio >= 0.5);
+    }, { threshold: [0, 0.5] });
+    offeringsFooterObserver.observe(offeringsFinalPanel);
+  }
   document.body.style.visibility = 'visible';
   document.body.style.animation = 'none';
 })();
