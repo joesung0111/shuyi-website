@@ -2189,3 +2189,20 @@ body .journal-page>.journal-care>.site-footer,
 /* The shared body footer width rule overrides inset sizing; anchor this footer to viewport width. */
 .studio-gallery-panel>.site-footer{left:50%;right:auto;width:100vw!important;max-width:none;transform:translateX(-50%)}
 @media(max-width:720px){.studio-gallery-panel>.site-footer{left:50%;right:auto;width:100vw!important;transform:translateX(-50%);padding-inline:20px}}
+
+/* Give the updated service summary more breathing room after removing price details. */
+.services-summary__details{gap:clamp(14px,2vh,24px)}
+.services-summary__metrics{margin-bottom:clamp(8px,1.5vh,18px)}
+@media(max-width:720px){
+ .services-page>section.services-activities.snap-panel{height:auto!important;min-height:calc(100dvh - 68px);max-height:none!important;overflow:visible!important;padding-bottom:0}
+ .services-page>.services-activities .activity-browser{flex:0 0 auto;min-height:0}
+ .services-page>.services-activities .activity-details{height:auto!important;min-height:0;max-height:none!important;overflow:visible!important;flex:none}
+ .services-page>.services-activities .activity-detail dl{flex:none;grid-template-columns:1fr}
+ .services-page>.services-activities>.site-footer{margin-top:18px}
+}
+/* Journal detail panels show a scrollbar only while the reader is scrolling. */
+.journal-topic-view{scrollbar-width:none}
+.journal-topic-view::-webkit-scrollbar{width:0}
+.journal-topic-view.is-scrolling{scrollbar-width:thin}
+.journal-topic-view.is-scrolling::-webkit-scrollbar{width:6px}
+.journal-topic-view.is-scrolling::-webkit-scrollbar-thumb{border-radius:8px;background:color-mix(in srgb,var(--accent) 55%,transparent)}

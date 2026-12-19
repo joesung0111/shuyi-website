@@ -7,6 +7,15 @@
     bookingGuide.insertAdjacentHTML('beforeend', '<section class="booking-policy" aria-labelledby="booking-policy-title"><div class="booking-policy__heading"><p class="eyebrow">A LITTLE NOTE BEFORE YOU COME</p><h2 id="booking-policy-title">💜 為了讓每位客人都能<br><em>順利安排調理時間</em></h2></div><ul class="booking-policy__list"><li><span aria-hidden="true">✓</span><p>請準時赴約，若遲到將依原預約時段安排，以免影響下一位客人的預約。</p></li><li><span aria-hidden="true">✓</span><p>如需取消或更改預約，請於 4 小時前通知我們。</p></li><li><span aria-hidden="true">✓</span><p>無故未到或臨時取消累積 2 次，未來預約可能需支付定金。</p></li></ul></section>');
   }
   const topicList = document.querySelector('.journal-topic-list');
+  const topicView = document.querySelector('.journal-topic-view');
+  if (topicView) {
+    let scrollIdleTimer;
+    topicView.addEventListener('scroll', () => {
+      topicView.classList.add('is-scrolling');
+      window.clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = window.setTimeout(() => topicView.classList.remove('is-scrolling'), 700);
+    }, { passive: true });
+  }
   if (topicList) {
     const topicButtons = [...topicList.querySelectorAll('[data-topic]')];
     const topicPanels = [...document.querySelectorAll('.journal-topic-view [data-topic-panel]')];
