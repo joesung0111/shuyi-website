@@ -2206,3 +2206,14 @@ body .journal-page>.journal-care>.site-footer,
 .journal-topic-view.is-scrolling{scrollbar-width:thin}
 .journal-topic-view.is-scrolling::-webkit-scrollbar{width:6px}
 .journal-topic-view.is-scrolling::-webkit-scrollbar-thumb{border-radius:8px;background:color-mix(in srgb,var(--accent) 55%,transparent)}
+
+.offerings-final-copy{width:min(920px,100%);max-width:none!important;margin:clamp(14px,2.4vh,24px) 0 0 auto;font-size:clamp(12px,1vw,15px);line-height:1.65}
+.offerings-final-copy p{margin:0 0 clamp(6px,1.1vh,11px)}
+.offerings-final-copy p:last-child{margin-bottom:0}
+.offerings-final-copy strong{color:var(--ink);font-weight:700}
+@media(max-width:720px){
+ .offerings-page>.offerings-final-panel{justify-content:flex-start;overflow-y:auto!important;padding-bottom:68px!important}
+ .offerings-final-copy{margin-top:10px;font-size:11px;line-height:1.5}
+ .offerings-final-copy p{margin-bottom:6px}
+ .offerings-final-panel>.site-footer{position:sticky;bottom:0;flex-shrink:0;margin-top:auto!important}
+}

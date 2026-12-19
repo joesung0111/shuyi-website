@@ -242,7 +242,7 @@
     };
     if (text) typeNext();
   }
-  if (currentPath === '/') { const journalLinkTitle = document.querySelector('.home-link[href*="journal"] h2'); if (journalLinkTitle) journalLinkTitle.innerHTML = '知道越多<br><em>損失就越少</em>'; }
+  if (currentPath === '/') { const journalLinkTitle = document.querySelector('.home-link[href*="journal"] h2'); if (journalLinkTitle) journalLinkTitle.innerHTML = '多了解一點<br><em>對自己好一點</em>'; }
   document.querySelectorAll('.site-nav a').forEach((link) => {
     const linkPath = normalizePath(new URL(link.href, window.location.href).pathname);
     const isCurrent = linkPath === currentPath;
