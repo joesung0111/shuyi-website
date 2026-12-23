@@ -117,7 +117,7 @@
   if (mobilePanelMotion.matches) {
     const panelSelector = [
       '.home-page main>.hero.home-intro', '.home-page main>.home-intro-copy', '.home-page main>.home-final-panel',
-      '.services-page>section:nth-child(-n+3)', '.journal-page>.journal-intro', '.journal-page>.journal-carousel', '.journal-page>.journal-care',
+      '.services-page>.services-symptom-map', '.services-page>.services-activities', '.journal-page>.journal-intro', '.journal-page>.journal-carousel', '.journal-page>.journal-care',
       '.offerings-page main>.snap-panel', 'main.snap-page>.snap-panel'
     ].join(',');
     const panels = [...document.querySelectorAll(panelSelector)];
@@ -126,6 +126,30 @@
         panel.scrollIntoView({ behavior:reducedMotion.matches ? 'instant' : 'smooth', block:'start' });
       }
     };
+  }
+  const symptomExplorer = document.querySelector('[data-symptom-explorer]');
+  if (symptomExplorer) {
+    const feedbackTitle = symptomExplorer.querySelector('[data-feedback-title]');
+    const feedbackCopy = symptomExplorer.querySelector('[data-feedback-copy]');
+    const explanations = {
+      '肩頸緊繃':'長時間低頭或肩膀固定出力，可能讓頸肩與上背周圍累積負擔；可從姿勢、活動習慣與脊椎周邊狀態一起了解。',
+      '腰背卡卡':'久坐、彎腰或反覆出力，可能影響腰背周圍的活動感受；可連同骨盆、髖部與脊椎周邊狀態一起觀察。',
+      '手臂容易痠':'重複使用手臂或長時間維持固定姿勢，可能讓肩帶與上背周圍緊繃；可留意工作習慣及脊椎周邊的連動。',
+      '臀腿緊繃':'久坐或活動量改變，可能影響臀部與腿部的緊繃感；可從髖部活動、骨盆周圍與脊椎主幹一起了解。',
+      '久坐不自在':'長時間維持同一姿勢，可能讓背部、骨盆周圍逐漸疲勞；起身活動的節奏與脊椎周邊狀態都值得留意。',
+      '活動不順':'活動感受可能受到多個部位與日常習慣影響；舒逸會從身體主幹、脊椎周邊及當下活動狀況了解。'
+    };
+    const body = symptomExplorer.querySelector('.symptom-body');
+    symptomExplorer.querySelectorAll('.symptom-chip').forEach((button) => button.addEventListener('click', () => {
+      symptomExplorer.querySelectorAll('.symptom-chip').forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle('is-selected', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+      body.dataset.zone = button.dataset.zone;
+      feedbackTitle.textContent = button.dataset.symptom;
+      feedbackCopy.textContent = explanations[button.dataset.symptom];
+    }));
   }
   document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
