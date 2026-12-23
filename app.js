@@ -154,6 +154,17 @@
       feedbackTitle.textContent = button.dataset.symptom;
       feedbackCopy.textContent = explanations[button.dataset.symptom];
     }));
+    const viewToggle = symptomExplorer.querySelector('[data-body-view-toggle]');
+    viewToggle?.addEventListener('click', () => {
+      const view = body.dataset.view === 'front' ? 'back' : 'front';
+      body.dataset.view = view;
+      body.setAttribute('aria-label', `人體圖${view === 'front' ? '正面' : '背面'}`);
+      symptomExplorer.querySelectorAll('[data-body-image]').forEach((image) => {
+        image.hidden = image.dataset.bodyImage !== view;
+      });
+      viewToggle.textContent = view === 'front' ? '翻至背面' : '翻至正面';
+      viewToggle.setAttribute('aria-pressed', String(view === 'back'));
+    });
   }
   document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];

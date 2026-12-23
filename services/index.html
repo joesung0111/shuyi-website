@@ -42,7 +42,24 @@
       <button type="button" class="symptom-chip" data-symptom="腿部牽扯／坐骨區不適" data-zone="leg" aria-pressed="false">腿部牽扯／坐骨區不適</button>
       <button type="button" class="symptom-chip" data-symptom="麻木／刺痛／無力" data-zone="leg" aria-pressed="false">麻木／刺痛／無力</button>
     </div>
-    <div class="symptom-body" data-zone="head" aria-hidden="true"><svg viewBox="0 0 180 360"><defs><radialGradient id="bodyFill" cx="50%" cy="22%" r="80%"><stop offset="0" stop-color="#26394a"/><stop offset="1" stop-color="#101922"/></radialGradient><filter id="blueEdgeGlow" x="-70%" y="-30%" width="240%" height="170%"><feGaussianBlur stdDeviation="4" result="blur"/><feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.12 0 0 0 0 0.65 0 0 0 0 1 0 0 0 .9 0" result="blue"/><feMerge><feMergeNode in="blue"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path class="body-halo" d="M90 17c-17 0-27 13-27 30 0 15 8 25 18 30v20c-20 4-39 17-47 37l-18 65c-3 11 14 17 19 6l23-48 4 63-11 105c-1 12 18 15 21 3l18-91 18 91c3 12 22 9 21-3l-11-105 4-63 23 48c5 11 22 5 19-6l-18-65c-8-20-27-33-47-37V77c10-5 18-15 18-30 0-17-10-30-27-30Z"/><path class="body-shape" d="M90 17c-17 0-27 13-27 30 0 15 8 25 18 30v20c-20 4-39 17-47 37l-18 65c-3 11 14 17 19 6l23-48 4 63-11 105c-1 12 18 15 21 3l18-91 18 91c3 12 22 9 21-3l-11-105 4-63 23 48c5 11 22 5 19-6l-18-65c-8-20-27-33-47-37V77c10-5 18-15 18-30 0-17-10-30-27-30Z"/><path class="body-anatomy" d="M70 100q20 9 40 0M62 113q28 10 56 0M58 125q32 12 64 0M56 138q34 13 68 0M57 151q33 11 66 0M61 165q29 10 58 0M67 180q23 8 46 0M90 86v189M56 104l18 13m50-13-18 13M67 194q23 10 46 0M68 205l22 17 22-17M90 223v43"/><circle class="body-zone body-zone--head" cx="90" cy="48" r="8"/><circle class="body-zone body-zone--neck" cx="90" cy="91" r="8"/><circle class="body-zone body-zone--shoulder" cx="58" cy="111" r="9"/><circle class="body-zone body-zone--shoulder" cx="122" cy="111" r="9"/><circle class="body-zone body-zone--scapula" cx="67" cy="143" r="9"/><circle class="body-zone body-zone--scapula" cx="113" cy="143" r="9"/><circle class="body-zone body-zone--lower" cx="90" cy="188" r="10"/><circle class="body-zone body-zone--hip" cx="90" cy="220" r="10"/><circle class="body-zone body-zone--arm" cx="44" cy="151" r="9"/><circle class="body-zone body-zone--spine" cx="90" cy="151" r="8"/><circle class="body-zone body-zone--leg" cx="77" cy="252" r="9"/></svg></div>
+    <div class="symptom-body" data-zone="head" data-view="front" aria-label="人體圖正面">
+      <div class="symptom-body__stage">
+        <img class="symptom-body__image" data-body-image="front" src="../素材/網站插圖/osteopathy-body-map-front.png" alt="人體圖正面，藍色發光輪廓">
+        <img class="symptom-body__image" data-body-image="back" src="../素材/網站插圖/osteopathy-body-map-back.png" alt="人體圖背面，藍色發光輪廓" hidden>
+        <span class="body-marker body-marker--head" data-marker="head"></span>
+        <span class="body-marker body-marker--neck" data-marker="neck"></span>
+        <span class="body-marker body-marker--shoulder-left" data-marker="shoulder"></span>
+        <span class="body-marker body-marker--shoulder-right" data-marker="shoulder"></span>
+        <span class="body-marker body-marker--scapula-left" data-marker="scapula"></span>
+        <span class="body-marker body-marker--scapula-right" data-marker="scapula"></span>
+        <span class="body-marker body-marker--spine" data-marker="spine"></span>
+        <span class="body-marker body-marker--lower" data-marker="lower"></span>
+        <span class="body-marker body-marker--hip" data-marker="hip"></span>
+        <span class="body-marker body-marker--arm" data-marker="arm"></span>
+        <span class="body-marker body-marker--leg" data-marker="leg"></span>
+      </div>
+      <button class="symptom-body__flip" type="button" data-body-view-toggle aria-pressed="false">翻至背面</button>
+    </div>
     <div class="symptom-feedback" aria-live="polite"><span class="eyebrow">可能的關聯</span><h3 data-feedback-title>頭痛／頭暈伴隨</h3><p data-feedback-copy>頭痛或頭暈可能有多種原因；可記下發作時間、持續多久及伴隨感受，反覆或加重時請尋求醫療評估。</p><small>位置只作為溝通與觀察起點，不代表特定脊椎節段或器官病因。</small></div>
   </div>
   <p class="symptom-explorer__note">症狀反覆、持續加重，或伴隨麻木無力、胸痛、呼吸不順，請尋求醫療專業評估；急劇惡化請盡快就醫。</p>

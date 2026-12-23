@@ -1022,13 +1022,26 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
 .symptom-chip:hover,.symptom-chip.is-selected { border-color:rgba(255,127,30,.72); background:rgba(255,127,30,.12); color:var(--ink); box-shadow:0 0 22px rgba(255,127,30,.16); }
 .symptom-chip.is-selected { color:#fff; }
 .symptom-chip:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.symptom-body { grid-column:2; grid-row:1/6; justify-self:center; display:grid; justify-items:center; color:var(--muted); }
-.symptom-body svg { width:min(100%,208px); height:330px; overflow:visible; }
-.body-halo { fill:none; stroke:#24aaff; stroke-width:8; opacity:.68; filter:blur(7px); }
-.body-shape { fill:url(#bodyFill); stroke:#72d5ff; stroke-width:1.5; filter:drop-shadow(0 0 12px rgba(31,150,255,.72)); }
-.body-anatomy { fill:none; stroke:rgba(122,205,255,.5); stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
-.body-zone { fill:#a7dfff; opacity:.24; stroke:rgba(180,230,255,.6); stroke-width:1; transition:opacity .25s,r .25s,filter .25s,fill .25s; }
-.symptom-body[data-zone="head"] .body-zone--head,.symptom-body[data-zone="neck"] .body-zone--neck,.symptom-body[data-zone="shoulder"] .body-zone--shoulder,.symptom-body[data-zone="scapula"] .body-zone--scapula,.symptom-body[data-zone="lower"] .body-zone--lower,.symptom-body[data-zone="hip"] .body-zone--hip,.symptom-body[data-zone="arm"] .body-zone--arm,.symptom-body[data-zone="spine"] .body-zone--spine,.symptom-body[data-zone="leg"] .body-zone--leg { opacity:1; r:15; fill:#ff7f1e; stroke:#ffd0a8; filter:drop-shadow(0 0 12px rgba(255,127,30,.9)); }
+.symptom-body { grid-column:2; grid-row:1/6; justify-self:center; width:170px; display:grid; justify-items:center; align-content:center; gap:8px; }
+.symptom-body__stage { position:relative; width:min(100%,170px); aspect-ratio:469/993; }
+.symptom-body__image { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; }
+.symptom-body__image[hidden] { display:none; }
+.body-marker { position:absolute; z-index:1; width:12px; aspect-ratio:1; border:2px solid #f7fff8; border-radius:50%; background:#83c99c; box-shadow:0 0 9px rgba(119,225,159,.9); transform:translate(-50%,-50%); transition:background .2s,box-shadow .2s,transform .2s; }
+.body-marker--head { left:50%; top:7%; }
+.body-marker--neck { left:50%; top:14.5%; }
+.body-marker--shoulder-left { left:34%; top:21%; }
+.body-marker--shoulder-right { left:66%; top:21%; }
+.body-marker--scapula-left { left:38%; top:30%; }
+.body-marker--scapula-right { left:62%; top:30%; }
+.body-marker--spine { left:50%; top:36%; }
+.body-marker--lower { left:50%; top:48%; }
+.body-marker--hip { left:50%; top:55%; }
+.body-marker--arm { left:14%; top:43%; }
+.body-marker--leg { left:40%; top:75%; }
+.body-marker[data-marker="head"],.body-marker[data-marker="neck"],.body-marker[data-marker="shoulder"],.body-marker[data-marker="scapula"],.body-marker[data-marker="spine"],.body-marker[data-marker="lower"],.body-marker[data-marker="hip"],.body-marker[data-marker="arm"],.body-marker[data-marker="leg"] { opacity:.72; }
+.symptom-body[data-zone="head"] .body-marker[data-marker="head"],.symptom-body[data-zone="neck"] .body-marker[data-marker="neck"],.symptom-body[data-zone="shoulder"] .body-marker[data-marker="shoulder"],.symptom-body[data-zone="scapula"] .body-marker[data-marker="scapula"],.symptom-body[data-zone="spine"] .body-marker[data-marker="spine"],.symptom-body[data-zone="lower"] .body-marker[data-marker="lower"],.symptom-body[data-zone="hip"] .body-marker[data-marker="hip"],.symptom-body[data-zone="arm"] .body-marker[data-marker="arm"],.symptom-body[data-zone="leg"] .body-marker[data-marker="leg"] { z-index:2; opacity:1; background:#ff7f1e; box-shadow:0 0 12px rgba(255,127,30,.9); transform:translate(-50%,-50%) scale(1.18); }
+.symptom-body__flip { padding:5px 10px; border:1px solid var(--line); border-radius:99px; background:color-mix(in srgb,var(--surface) 52%,transparent); color:var(--muted); font:10px var(--mono); cursor:pointer; }
+.symptom-body__flip:hover,.symptom-body__flip:focus-visible { color:var(--ink); border-color:var(--accent); outline:none; }
 .symptom-feedback { grid-column:2; grid-row:6; padding:18px 20px; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--surface) 82%,transparent); }
 .symptom-feedback .eyebrow { color:var(--accent); font:10px var(--mono); }
 .symptom-feedback h3 { margin:12px 0; font-size:clamp(20px,2.2vw,28px); }
@@ -1192,8 +1205,8 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
   .symptom-explorer { grid-template-columns:1fr; grid-template-rows:auto auto auto; gap:12px; min-height:0; }
   .symptom-options { display:grid; grid-column:1; grid-row:3; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
   .symptom-chip,.symptom-chip:nth-child(-n+5),.symptom-chip:nth-child(n+6) { grid-column:auto; grid-row:auto; justify-self:stretch; width:100%; transform:none; padding:9px 10px; font-size:10px; }
-  .symptom-body { grid-column:1; grid-row:1; }
-  .symptom-body svg { height:240px; width:150px; }
+  .symptom-body { grid-column:1; grid-row:1; width:100%; }
+  .symptom-body__stage { width:min(40vw,130px); }
   .symptom-feedback { grid-column:1; grid-row:2; padding:14px 16px; border-radius:14px; }
   .symptom-feedback h3 { margin:8px 0; font-size:18px; }
   .symptom-feedback p { margin-bottom:9px; font-size:11px; line-height:1.65; }
