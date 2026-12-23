@@ -31,18 +31,20 @@
 <section class="section services-symptom-map snap-panel" aria-labelledby="symptom-map-title">
   <div class="services-section-head services-symptom-map__heading"><p class="eyebrow">BODY SIGNALS / A SAMPLE</p><h2 id="symptom-map-title">先辨認不適位置，<em>再看看日常線索</em></h2><p>脊椎是身體主幹之一；不同位置的疼痛可能有不同因素，不能只憑痛點推定原因。</p></div>
   <div class="symptom-explorer" data-symptom-explorer>
-    <div class="symptom-options" role="group" aria-label="選擇一個不適位置">
-      <button type="button" class="symptom-chip is-selected" data-symptom="枕後／後頸痛" data-zone="shoulder" aria-pressed="true">枕後／後頸痛</button>
-      <button type="button" class="symptom-chip" data-symptom="肩上方痛" data-zone="shoulder" aria-pressed="false">肩上方痛</button>
-      <button type="button" class="symptom-chip" data-symptom="肩胛內側痛" data-zone="spine" aria-pressed="false">肩胛內側痛</button>
-      <button type="button" class="symptom-chip" data-symptom="肩胛下方痛" data-zone="spine" aria-pressed="false">肩胛下方痛</button>
-      <button type="button" class="symptom-chip" data-symptom="胸椎中背痛" data-zone="spine" aria-pressed="false">胸椎中背痛</button>
-      <button type="button" class="symptom-chip" data-symptom="腰部兩側痛" data-zone="lower" aria-pressed="false">腰部兩側痛</button>
+    <div class="symptom-options" role="group" aria-label="選擇一個不適位置或感受">
+      <button type="button" class="symptom-chip is-selected" data-symptom="頭痛／頭暈伴隨" data-zone="head" aria-pressed="true">頭痛／頭暈伴隨</button>
+      <button type="button" class="symptom-chip" data-symptom="枕後／後頸痛" data-zone="neck" aria-pressed="false">枕後／後頸痛</button>
+      <button type="button" class="symptom-chip" data-symptom="肩上方／肩部痛" data-zone="shoulder" aria-pressed="false">肩上方／肩部痛</button>
+      <button type="button" class="symptom-chip" data-symptom="肩胛內側／下方痛" data-zone="scapula" aria-pressed="false">肩胛內側／下方痛</button>
+      <button type="button" class="symptom-chip" data-symptom="胸椎／中背痛" data-zone="spine" aria-pressed="false">胸椎／中背痛</button>
+      <button type="button" class="symptom-chip" data-symptom="腰部／腰椎痛" data-zone="lower" aria-pressed="false">腰部／腰椎痛</button>
       <button type="button" class="symptom-chip" data-symptom="腰薦／臀尾痛" data-zone="hip" aria-pressed="false">腰薦／臀尾痛</button>
-      <button type="button" class="symptom-chip" data-symptom="手腳牽扯或麻感" data-zone="arm" aria-pressed="false">手腳牽扯或麻感</button>
+      <button type="button" class="symptom-chip" data-symptom="手臂／手腕牽扯痛" data-zone="arm" aria-pressed="false">手臂／手腕牽扯痛</button>
+      <button type="button" class="symptom-chip" data-symptom="腿部牽扯／坐骨區不適" data-zone="leg" aria-pressed="false">腿部牽扯／坐骨區不適</button>
+      <button type="button" class="symptom-chip" data-symptom="麻木／刺痛／無力" data-zone="leg" aria-pressed="false">麻木／刺痛／無力</button>
     </div>
-    <div class="symptom-body" data-zone="shoulder" aria-hidden="true"><svg viewBox="0 0 180 360"><path class="body-shape" d="M90 17c-17 0-27 13-27 30 0 15 8 25 18 30v20c-20 4-39 17-47 37l-18 65c-3 11 14 17 19 6l23-48 4 63-11 105c-1 12 18 15 21 3l18-91 18 91c3 12 22 9 21-3l-11-105 4-63 23 48c5 11 22 5 19-6l-18-65c-8-20-27-33-47-37V77c10-5 18-15 18-30 0-17-10-30-27-30Z"/><path class="body-spine" d="M90 83v191"/><circle class="body-zone body-zone--shoulder" cx="90" cy="111" r="10"/><circle class="body-zone body-zone--lower" cx="90" cy="188" r="10"/><circle class="body-zone body-zone--hip" cx="90" cy="220" r="10"/><circle class="body-zone body-zone--arm" cx="44" cy="151" r="9"/><circle class="body-zone body-zone--spine" cx="90" cy="151" r="8"/></svg><span>背側示意・脊椎主幹</span></div>
-    <div class="symptom-feedback" aria-live="polite"><span class="eyebrow">可能的關聯</span><h3 data-feedback-title>枕後／後頸痛</h3><p data-feedback-copy>久坐低頭、枕頭高度不合或肩頸持續出力，都可作為觀察線索；單靠疼痛位置無法判斷原因。</p><small>位置只作為溝通與觀察起點，不代表特定脊椎節段或器官病因。</small></div>
+    <div class="symptom-body" data-zone="head" aria-hidden="true"><svg viewBox="0 0 180 360"><path class="body-shape" d="M90 17c-17 0-27 13-27 30 0 15 8 25 18 30v20c-20 4-39 17-47 37l-18 65c-3 11 14 17 19 6l23-48 4 63-11 105c-1 12 18 15 21 3l18-91 18 91c3 12 22 9 21-3l-11-105 4-63 23 48c5 11 22 5 19-6l-18-65c-8-20-27-33-47-37V77c10-5 18-15 18-30 0-17-10-30-27-30Z"/><path class="body-spine" d="M90 83v191"/><circle class="body-zone body-zone--head" cx="90" cy="48" r="8"/><circle class="body-zone body-zone--neck" cx="90" cy="91" r="8"/><circle class="body-zone body-zone--shoulder" cx="90" cy="111" r="10"/><circle class="body-zone body-zone--scapula" cx="90" cy="143" r="9"/><circle class="body-zone body-zone--lower" cx="90" cy="188" r="10"/><circle class="body-zone body-zone--hip" cx="90" cy="220" r="10"/><circle class="body-zone body-zone--arm" cx="44" cy="151" r="9"/><circle class="body-zone body-zone--spine" cx="90" cy="151" r="8"/><circle class="body-zone body-zone--leg" cx="90" cy="252" r="9"/></svg><span>背側示意・脊椎主幹</span></div>
+    <div class="symptom-feedback" aria-live="polite"><span class="eyebrow">可能的關聯</span><h3 data-feedback-title>頭痛／頭暈伴隨</h3><p data-feedback-copy>頭痛或頭暈可能有多種原因；可記下發作時間、持續多久及伴隨感受，反覆或加重時請尋求醫療評估。</p><small>位置只作為溝通與觀察起點，不代表特定脊椎節段或器官病因。</small></div>
   </div>
   <p class="symptom-explorer__note">症狀反覆、持續加重，或伴隨麻木無力、胸痛、呼吸不順，請尋求醫療專業評估；急劇惡化請盡快就醫。</p>
 </section>
