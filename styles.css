@@ -1039,7 +1039,7 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
 .body-marker--leg { left:40%; top:75%; }
 .body-marker[data-marker="head"],.body-marker[data-marker="neck"],.body-marker[data-marker="shoulder"],.body-marker[data-marker="scapula"],.body-marker[data-marker="spine"],.body-marker[data-marker="lower"],.body-marker[data-marker="hip"],.body-marker[data-marker="arm"],.body-marker[data-marker="leg"] { opacity:.72; }
 .symptom-body[data-zone="head"] .body-marker[data-marker="head"],.symptom-body[data-zone="neck"] .body-marker[data-marker="neck"],.symptom-body[data-zone="shoulder"] .body-marker[data-marker="shoulder"],.symptom-body[data-zone="scapula"] .body-marker[data-marker="scapula"],.symptom-body[data-zone="spine"] .body-marker[data-marker="spine"],.symptom-body[data-zone="lower"] .body-marker[data-marker="lower"],.symptom-body[data-zone="hip"] .body-marker[data-marker="hip"],.symptom-body[data-zone="arm"] .body-marker[data-marker="arm"],.symptom-body[data-zone="leg"] .body-marker[data-marker="leg"] { z-index:2; opacity:1; background:#ff7f1e; box-shadow:0 0 12px rgba(255,127,30,.9); transform:translate(-50%,-50%) scale(1.18); }
-.symptom-feedback { grid-column:1/-1; grid-row:6; justify-self:center; width:min(680px,100%); padding:14px 24px; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--surface) 82%,transparent); }
+.symptom-feedback { grid-column:1/-1; grid-row:6; justify-self:center; width:min(680px,100%); height:188px; display:flex; flex-direction:column; justify-content:center; overflow:hidden; padding:14px 24px; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--surface) 82%,transparent); }
 .symptom-feedback .eyebrow { color:var(--accent); font:10px var(--mono); }
 .symptom-feedback h3 { margin:6px 0 8px; font-size:clamp(20px,2.2vw,28px); }
 .symptom-feedback p { margin:0 0 8px; color:var(--muted); font-size:16px; line-height:1.65; }
@@ -1199,15 +1199,15 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
 }
 @media(max-width:720px) {
   .services-page > .services-symptom-map { min-height:calc(100svh - var(--panel-header-height,68px)); gap:14px; padding:22px 18px; }
-  .symptom-explorer { grid-template-columns:1fr; grid-template-rows:auto auto auto; gap:12px; min-height:0; }
-  .symptom-options { display:grid; grid-column:1; grid-row:3; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+  .symptom-explorer { grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); grid-template-rows:236px auto; gap:12px 10px; min-height:0; align-items:stretch; }
+  .symptom-options { display:grid; grid-column:1/-1; grid-row:2; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
   .symptom-chip,.symptom-chip:nth-child(-n+5),.symptom-chip:nth-child(n+6) { grid-column:auto; grid-row:auto; justify-self:stretch; width:100%; transform:none; padding:9px 10px; font-size:10px; }
-  .symptom-body { grid-column:1; grid-row:1; width:100%; }
-  .symptom-body__stage { width:min(40vw,130px); }
-  .symptom-feedback { grid-column:1; grid-row:2; width:100%; padding:12px 16px; border-radius:14px; }
+  .symptom-body { grid-column:1; grid-row:1; width:100%; align-self:center; }
+  .symptom-body__stage { width:min(100%,112px); }
+  .symptom-feedback { grid-column:2; grid-row:1; width:100%; height:236px; padding:12px 14px; border-radius:14px; }
   .symptom-feedback h3 { margin:6px 0; font-size:18px; }
-  .symptom-feedback p { margin-bottom:7px; font-size:13px; line-height:1.55; }
-  .symptom-feedback small { font-size:9px; }
+  .symptom-feedback p { margin-bottom:7px; font-size:13px; line-height:1.5; }
+  .symptom-feedback small { font-size:9px; line-height:1.5; }
   .symptom-explorer__note { font-size:9px; }
   .services-activities .services-section-head h2 { font-size:30px; }
   .activity-browser { grid-template-columns:1fr; gap:14px; }
