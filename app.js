@@ -1,4 +1,15 @@
 (() => {
+  // Pause section snapping while browser zoom changes the effective viewport.
+  const snapZoomBaseline = window.devicePixelRatio || 1;
+  const updateSnapZoom = () => {
+    const currentRatio = window.devicePixelRatio || 1;
+    const browserZoomed = Math.abs(currentRatio / snapZoomBaseline - 1) > 0.08;
+    const viewportZoomed = (window.visualViewport?.scale || 1) > 1.02;
+    document.documentElement.classList.toggle('scroll-snap-zoomed', browserZoomed || viewportZoomed);
+  };
+  window.addEventListener('resize', updateSnapZoom, { passive:true });
+  window.visualViewport?.addEventListener('resize', updateSnapZoom, { passive:true });
+  updateSnapZoom();
   if (!document.querySelector('link[rel="icon"]')) { const favicon = document.createElement('link'); favicon.rel = 'icon'; favicon.type = 'image/jpeg'; favicon.href = '/素材/淺色系-1K.jpeg'; document.head.append(favicon); }
   const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
   const bookingGuide = document.querySelector('.booking-info');
