@@ -1022,10 +1022,9 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
 .symptom-chip:hover,.symptom-chip.is-selected { border-color:rgba(255,127,30,.72); background:rgba(255,127,30,.12); color:var(--ink); box-shadow:0 0 22px rgba(255,127,30,.16); }
 .symptom-chip.is-selected { color:#fff; }
 .symptom-chip:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.symptom-body { grid-column:2; grid-row:1/6; justify-self:center; width:170px; display:grid; justify-items:center; align-content:center; gap:8px; }
+.symptom-body { grid-column:2; grid-row:1/6; justify-self:center; width:170px; display:grid; justify-items:center; align-content:center; }
 .symptom-body__stage { position:relative; width:min(100%,170px); aspect-ratio:469/993; }
 .symptom-body__image { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:contain; }
-.symptom-body__image[hidden] { display:none; }
 .body-marker { position:absolute; z-index:1; width:12px; aspect-ratio:1; border:2px solid #f7fff8; border-radius:50%; background:#83c99c; box-shadow:0 0 9px rgba(119,225,159,.9); transform:translate(-50%,-50%); transition:background .2s,box-shadow .2s,transform .2s; }
 .body-marker--head { left:50%; top:7%; }
 .body-marker--neck { left:50%; top:14.5%; }
@@ -1040,12 +1039,10 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
 .body-marker--leg { left:40%; top:75%; }
 .body-marker[data-marker="head"],.body-marker[data-marker="neck"],.body-marker[data-marker="shoulder"],.body-marker[data-marker="scapula"],.body-marker[data-marker="spine"],.body-marker[data-marker="lower"],.body-marker[data-marker="hip"],.body-marker[data-marker="arm"],.body-marker[data-marker="leg"] { opacity:.72; }
 .symptom-body[data-zone="head"] .body-marker[data-marker="head"],.symptom-body[data-zone="neck"] .body-marker[data-marker="neck"],.symptom-body[data-zone="shoulder"] .body-marker[data-marker="shoulder"],.symptom-body[data-zone="scapula"] .body-marker[data-marker="scapula"],.symptom-body[data-zone="spine"] .body-marker[data-marker="spine"],.symptom-body[data-zone="lower"] .body-marker[data-marker="lower"],.symptom-body[data-zone="hip"] .body-marker[data-marker="hip"],.symptom-body[data-zone="arm"] .body-marker[data-marker="arm"],.symptom-body[data-zone="leg"] .body-marker[data-marker="leg"] { z-index:2; opacity:1; background:#ff7f1e; box-shadow:0 0 12px rgba(255,127,30,.9); transform:translate(-50%,-50%) scale(1.18); }
-.symptom-body__flip { padding:5px 10px; border:1px solid var(--line); border-radius:99px; background:color-mix(in srgb,var(--surface) 52%,transparent); color:var(--muted); font:10px var(--mono); cursor:pointer; }
-.symptom-body__flip:hover,.symptom-body__flip:focus-visible { color:var(--ink); border-color:var(--accent); outline:none; }
-.symptom-feedback { grid-column:2; grid-row:6; padding:18px 20px; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--surface) 82%,transparent); }
+.symptom-feedback { grid-column:1/-1; grid-row:6; justify-self:center; width:min(680px,100%); padding:14px 24px; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--surface) 82%,transparent); }
 .symptom-feedback .eyebrow { color:var(--accent); font:10px var(--mono); }
-.symptom-feedback h3 { margin:12px 0; font-size:clamp(20px,2.2vw,28px); }
-.symptom-feedback p { margin:0 0 16px; color:var(--muted); font-size:13px; line-height:1.9; }
+.symptom-feedback h3 { margin:6px 0 8px; font-size:clamp(20px,2.2vw,28px); }
+.symptom-feedback p { margin:0 0 8px; color:var(--muted); font-size:16px; line-height:1.65; }
 .symptom-feedback small,.symptom-explorer__note { color:var(--muted); font-size:10px; line-height:1.7; }
 .symptom-explorer__note { max-width:880px; margin:0 auto; text-align:center; }
 .services-activities { min-height:calc(100svh - var(--panel-header-height,88px)); }
@@ -1207,9 +1204,9 @@ body.snap-page main > .snap-panel,main.snap-page > .snap-panel { scroll-snap-ali
   .symptom-chip,.symptom-chip:nth-child(-n+5),.symptom-chip:nth-child(n+6) { grid-column:auto; grid-row:auto; justify-self:stretch; width:100%; transform:none; padding:9px 10px; font-size:10px; }
   .symptom-body { grid-column:1; grid-row:1; width:100%; }
   .symptom-body__stage { width:min(40vw,130px); }
-  .symptom-feedback { grid-column:1; grid-row:2; padding:14px 16px; border-radius:14px; }
-  .symptom-feedback h3 { margin:8px 0; font-size:18px; }
-  .symptom-feedback p { margin-bottom:9px; font-size:11px; line-height:1.65; }
+  .symptom-feedback { grid-column:1; grid-row:2; width:100%; padding:12px 16px; border-radius:14px; }
+  .symptom-feedback h3 { margin:6px 0; font-size:18px; }
+  .symptom-feedback p { margin-bottom:7px; font-size:13px; line-height:1.55; }
   .symptom-feedback small { font-size:9px; }
   .symptom-explorer__note { font-size:9px; }
   .services-activities .services-section-head h2 { font-size:30px; }
