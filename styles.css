@@ -1983,7 +1983,7 @@ body .journal-page>.journal-care>.site-footer,
 .studio-gallery__image img { display:block; width:100%; height:clamp(240px,48vh,470px); object-fit:cover; border-radius:13px; }
 .studio-gallery__image--photo img { object-position:center 56%; }
 .studio-gallery__image--photo img,.studio-gallery__image--room img { object-fit:contain; background:color-mix(in srgb,var(--surface) 76%,var(--bg)); }
-.studio-gallery__image--room img { transform:rotate(-0.5deg) scale(1.015); }
+
 .studio-gallery__image figcaption { display:flex; align-items:center; gap:8px; padding:10px 4px 2px; color:var(--muted); font-size:12px; }
 .studio-gallery__image figcaption span { color:var(--accent); font:10px var(--mono); }
 .studio-gallery-panel > .site-footer { margin-top:auto; }
