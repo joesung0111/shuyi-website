@@ -138,8 +138,7 @@
       }
     };
   }
-  const symptomExplorer = document.querySelector('[data-symptom-explorer]');
-  if (symptomExplorer) {
+  document.querySelectorAll('[data-symptom-explorer]').forEach((symptomExplorer) => {
     const feedbackTitle = symptomExplorer.querySelector('[data-feedback-title]');
     const feedbackCopy = symptomExplorer.querySelector('[data-feedback-copy]');
     const explanations = {
@@ -165,7 +164,7 @@
       feedbackTitle.textContent = button.dataset.symptom;
       feedbackCopy.textContent = explanations[button.dataset.symptom];
     }));
-  }
+  });
   document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
     if (!tabs.length || tabs.some((item) => !item.hasAttribute('aria-controls'))) return;
